@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WineKart — Luxury Non-Alcoholic Grape &amp; Botanical Reserves</title>
+  <meta
+    name="description"
+    content="WineKart crafts ultra-refined, zero-proof grape and botanical beverages. Cold-macerated, non-alcoholic luxury reserves designed for modern ceremony."
+  />
+
+  <!-- Editorial Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="WineKart Home">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1" opacity="0.65" />
+            <path d="M11 9.5h10l-1.4 6.2a3.7 3.7 0 0 1-3.6 2.8v5.5m-3 0h6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">WINEKART</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#collection" class="nav-link">Collection</a>
+        <a href="#story" class="nav-link">Our Story</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="searchToggleBtn"
+          aria-label="Search collection"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.8-3.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn cart-trigger"
+          id="cartToggleBtn"
+          aria-label="Open shopping bag"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 8h12l1.2 12H4.8L6 8Z" stroke-linejoin="round" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round" />
+          </svg>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <a href="#hero" class="mobile-nav-link">Home</a>
+        <a href="#collection" class="mobile-nav-link">Collection</a>
+        <a href="#story" class="mobile-nav-link">Our Story</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== SEARCH OVERLAY ======================== -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" role="dialog" aria-label="Search WineKart Collection">
+    <div class="search-overlay-inner container">
+      <div class="search-bar-row">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" class="search-bar-icon">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.8-3.8" stroke-linecap="round" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search reserves, botanicals, or categories (e.g. Sparkling, Saffron, Shiraz)..."
+          autocomplete="off"
+        />
+        <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Close search">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-glow hero-glow-burgundy"></div>
+        <div class="hero-glow hero-glow-gold"></div>
+        <canvas id="heroParticles" class="hero-particles"></canvas>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow hero-animate" style="--delay: 0.1s">
+            ZERO-PROOF GRAND CRU &bull; VINTAGE BOTANICALS
+          </p>
+          <h1 class="hero-title hero-animate" style="--delay: 0.25s">
+            A Taste<br />
+            <em>Beyond</em> Ordinary
+          </h1>
+          <p class="hero-subtitle hero-animate" style="--delay: 0.4s">
+            Single-vineyard grape elixirs and rare orchard botanicals,
+            cold-macerated without alcohol for moments of quiet ceremony.
+          </p>
+
+          <div class="hero-cta-row hero-animate" style="--delay: 0.55s">
+            <a href="#collection" class="btn-gold">
+              <span>Explore Collection</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M4 10h12m-4-4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#story" class="btn-ghost">Discover the Craft</a>
+          </div>
+
+          <div class="hero-specs hero-animate" style="--delay: 0.7s">
+            <div class="hero-spec-item">
+              <span class="spec-value">0.0%</span>
+              <span class="spec-label">Alcohol Volume</span>
+            </div>
+            <div class="spec-divider"></div>
+            <div class="hero-spec-item">
+              <span class="spec-value">72 hrs</span>
+              <span class="spec-label">Cold Maceration</span>
+            </div>
+            <div class="spec-divider"></div>
+            <div class="hero-spec-item">
+              <span class="spec-value">12</span>
+              <span class="spec-label">Curated Cuvées</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage" id="heroStage">
+            <div class="orbital-ring orbital-ring-outer" aria-hidden="true"></div>
+            <div class="orbital-ring orbital-ring-inner" aria-hidden="true"></div>
+            <div class="hero-spotlight" aria-hidden="true"></div>
+
+            <div class="hero-bottle-float">
+              <div class="hero-bottle-rotator" id="heroBottleRotator">
+                <img
+                  src="images/hero-bottle.jpg"
+                  alt="WineKart Grand Reserve luxury non-alcoholic smoked glass bottle"
+                  class="hero-bottle-img"
+                />
+                <div class="hero-bottle-sheen" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="hero-bottle-shadow" aria-hidden="true"></div>
+
+            <div class="hero-caption-pill">
+              <span class="caption-dot"></span>
+              <span>Reserve No. 01 &bull; Oak &amp; Dark Cherry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#featured" class="scroll-cue" aria-label="Scroll to featured reserve">
+        <span class="scroll-cue-text">Scroll</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- ======================== FEATURED COLLECTION ======================== -->
+    <section class="featured-section" id="featured">
+      <div class="container">
+        <div class="featured-grid">
+          <div class="featured-media reveal-on-scroll" data-parallax="0.08">
+            <div class="featured-image-frame">
+              <img
+                src="images/featured-showcase.jpg"
+                alt="Nocturne Sparkling Noir collector bottle beside a crystal tasting glass on dark marble"
+                loading="lazy"
+              />
+              <div class="featured-badge">Collector's Edition</div>
+            </div>
+          </div>
+
+          <div class="featured-copy reveal-on-scroll">
+            <p class="eyebrow">SIGNATURE RELEASE &bull; AUTUMN CELLAR</p>
+            <h2 class="section-title">
+              Nocturne<br />
+              <em>Sparkling Noir</em>
+            </h2>
+            <p class="section-lead">
+              An extraordinary nocturnal cuvée pressed from late-harvest dark Pinot grapes,
+              layered with wild blackberry skin, hibiscus petal, and delicate micro-effervescence.
+            </p>
+
+            <div class="tasting-notes">
+              <div class="tasting-row">
+                <span class="tasting-key">Aroma</span>
+                <span class="tasting-val">Crushed blackberry, violet leaf, toasted cacao</span>
+              </div>
+              <div class="tasting-row">
+                <span class="tasting-key">Palate</span>
+                <span class="tasting-val">Velvet tannin structure, crisp ruby acidity, zero alcohol</span>
+              </div>
+              <div class="tasting-row">
+                <span class="tasting-key">Pairing</span>
+                <span class="tasting-val">Charred truffle mushroom, aged cheeses, dark ganache</span>
+              </div>
+            </div>
+
+            <div class="featured-action-row">
+              <div class="featured-price-block">
+                <span class="price-caption">750 ML &bull; NUMBERED BOTTLE</span>
+                <span class="featured-price">&#8377;3,400</span>
+              </div>
+              <button
+                type="button"
+                class="btn-gold add-featured-btn"
+                data-product-id="nocturne-sparkling-noir"
+              >
+                <span>Add Reserve to Bag</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== PRODUCT COLLECTION ======================== -->
+    <section class="collection-section" id="collection">
+      <div class="container">
+        <div class="collection-header reveal-on-scroll">
+          <div>
+            <p class="eyebrow eyebrow-dark">THE CURATED CELLAR</p>
+            <h2 class="section-title section-title-dark">
+              The <em>Zero-Proof</em> Collection
+            </h2>
+          </div>
+          <p class="collection-intro">
+            Twelve distinct small-batch expressions crafted from estate grapes and rare fruits.
+            Zero alcohol, unwavering complexity.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar reveal-on-scroll" role="tablist" aria-label="Filter collection by category">
+          <button type="button" class="filter-btn active" data-category="All" role="tab" aria-selected="true">
+            All Reserves <span class="filter-count">12</span>
+          </button>
+          <button type="button" class="filter-btn" data-category="Red Grape" role="tab" aria-selected="false">
+            Red Grape <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-category="White Grape" role="tab" aria-selected="false">
+            White Grape <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-category="Sparkling" role="tab" aria-selected="false">
+            Sparkling <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-category="Fruit Collection" role="tab" aria-selected="false">
+            Fruit Collection <span class="filter-count">3</span>
+          </button>
+        </div>
+
+        <!-- Active Filter / Search Status -->
+        <div class="collection-meta" id="collectionMeta">
+          <span id="collectionStatusText">Showing all 12 curated non-alcoholic reserves</span>
+          <button type="button" class="reset-filter-btn hidden" id="resetFilterBtn">Clear Search</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== OUR STORY ======================== -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-copy reveal-on-scroll">
+          <p class="eyebrow">HERITAGE &amp; PHILOSOPHY</p>
+          <h2 class="section-title">
+            Born from the Vineyard,<br />
+            <em>Reimagined</em> Without Proof
+          </h2>
+          <p class="story-paragraph">
+            WineKart began with a quiet question: why should the ritual of uncorking an extraordinary
+            bottle—the weight of dark glass, the first perfume rising from crystal, the unhurried pace
+            of conversation—belong exclusively to alcohol?
+          </p>
+          <p class="story-paragraph">
+            Working alongside master vintners and botanical distillers, we cold-press hand-picked
+            mountain grapes at dawn and rest each batch on toasted French oak, saffron threads,
+            and wild orchard herbs. The result is pure terroir in liquid architecture.
+          </p>
+
+          <blockquote class="story-quote">
+            "Luxury is not measured in proof. It lives in patience, balance, and the memory left on the palate."
+            <cite>&mdash; Aarav Devgan, Cellar Director</cite>
+          </blockquote>
+
+          <div class="story-stats">
+            <div class="story-stat">
+              <span class="story-stat-num">14</span>
+              <span class="story-stat-desc">Partner Estates</span>
+            </div>
+            <div class="story-stat">
+              <span class="story-stat-num">4&deg;C</span>
+              <span class="story-stat-desc">Cold Extraction</span>
+            </div>
+            <div class="story-stat">
+              <span class="story-stat-num">100%</span>
+              <span class="story-stat-desc">Natural Botanicals</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-media reveal-on-scroll" data-parallax="-0.06">
+          <div class="story-image-wrapper">
+            <img
+              src="images/our-story.jpg"
+              alt="Heritage stone cellar with French oak casks and fresh purple grapes bathed in golden light"
+              loading="lazy"
+            />
+          </div>
+          <div class="story-frame-accent" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CRAFT & QUALITY ======================== -->
+    <section class="craft-section" id="craft">
+      <div class="container">
+        <div class="craft-header reveal-on-scroll">
+          <p class="eyebrow">THE WINEKART STANDARD</p>
+          <h2 class="section-title">
+            Crafted with <em>Obsessive</em> Precision
+          </h2>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card reveal-on-scroll">
+            <div class="craft-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="20" cy="20" r="16" opacity="0.35" />
+                <path d="M20 9c-4.5 5.8-7 9.8-7 13.5a7 7 0 0 0 14 0C27 18.8 24.5 14.8 20 9Z" />
+                <path d="M17.5 23.5a3 3 0 0 0 3 3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="craft-num">01</span>
+            <h3 class="craft-title">Cold-Pressed Purity</h3>
+            <p class="craft-desc">
+              Every berry is pressed below 4&deg;C within four hours of harvest, locking in volatile
+              floral esters and fresh skin tannins without harsh thermal pasteurization.
+            </p>
+          </article>
+
+          <article class="craft-card reveal-on-scroll">
+            <div class="craft-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="20" cy="20" r="16" opacity="0.35" />
+                <path d="M20 10v20M13 15c2.5 1.5 5 1.5 7 0 2 1.5 4.5 1.5 7 0M13 24c2.5-1.5 5-1.5 7 0 2-1.5 4.5-1.5 7 0" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="craft-num">02</span>
+            <h3 class="craft-title">Botanical Maceration</h3>
+            <p class="craft-desc">
+              We steep charred oak staves, Kashmiri saffron, gentian root, and crushed spices in small
+              stoneware vessels to achieve authentic structure and lingering warmth.
+            </p>
+          </article>
+
+          <article class="craft-card reveal-on-scroll">
+            <div class="craft-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="20" cy="20" r="16" opacity="0.35" />
+                <path d="M14 11h12l-1.5 7a4.5 4.5 0 0 1-4.5 3.6A4.5 4.5 0 0 1 15.5 18L14 11ZM20 21.6V29m-4 0h8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="craft-num">03</span>
+            <h3 class="craft-title">Ceremonial Zero-Proof</h3>
+            <p class="craft-desc">
+              Naturally 0.0% alcohol with zero synthetic colors or refined sugars—crafted for fine dining,
+              late-night toasts, and luminous mornings alike.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== NEWSLETTER & CONTACT ======================== -->
+    <section class="newsletter-section" id="contact">
+      <div class="container">
+        <div class="newsletter-box reveal-on-scroll">
+          <div class="newsletter-copy">
+            <p class="eyebrow">PRIVATE ALLOCATION &amp; CONCIERGE</p>
+            <h2 class="section-title">
+              Receive Vintage<br />
+              <em>Dispatches</em>
+            </h2>
+            <p class="newsletter-desc">
+              Join our private cellar list for seasonal small-batch releases, tasting salon invitations,
+              and sommelier pairing notes.
+            </p>
+            <div class="concierge-meta">
+              <span>Concierge: concierge@winekart.example</span>
+              <span>&bull;</span>
+              <span>Tasting Salon: Tue &ndash; Sun, 11 AM &ndash; 9 PM IST</span>
+            </div>
+          </div>
+
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <div class="newsletter-input-group">
+              <input
+                type="email"
+                id="newsletterEmail"
+                name="email"
+                placeholder="Enter your email address"
+                required
+              />
+              <button type="submit" class="btn-gold">Subscribe</button>
+            </div>
+            <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+            <p class="newsletter-note">
+              Front-end showcase demonstration. No commercial subscriptions or real orders are processed.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo">
+            <span class="brand-wordmark">WINEKART</span>
+          </a>
+          <p class="footer-tagline">
+            A modern house of zero-proof viticulture and botanical craft.
+            100% non-alcoholic luxury grape &amp; fruit reserves.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#featured">Signature Release</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#collection" data-footer-category="Red Grape">Red Grape</a></li>
+            <li><a href="#collection" data-footer-category="White Grape">White Grape</a></li>
+            <li><a href="#collection" data-footer-category="Sparkling">Sparkling</a></li>
+            <li><a href="#collection" data-footer-category="Fruit Collection">Fruit Collection</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Follow</h3>
+          <div class="social-links">
+            <a href="#contact" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="X Twitter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4l16 16M20 4 4 20" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M10.5 19l1.8-7.2M9.5 13.5c-.5-2.5 1-4.5 3.3-4.5 2 0 3.2 1.4 3.2 3.2 0 2.3-1.4 4-3.1 4-.8 0-1.5-.4-1.7-1" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+                <path d="m10.5 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 WineKart. All rights reserved. Fictional zero-proof luxury showcase.</p>
+        <p class="footer-disclaimer">100% Non-Alcoholic &bull; Front-End Design Demonstration</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== SLIDING CART DRAWER ======================== -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="cart-drawer-header">
+      <div>
+        <p class="cart-eyebrow">YOUR CELLAR BAG</p>
+        <h2 class="cart-title">Selected Reserves (<span id="drawerItemCount">0</span>)</h2>
+      </div>
+      <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Close shopping bag">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartBody"></div>
+
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">&#8377;0</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Cellar Gift Packaging</span>
+          <span class="gold-text">Complimentary</span>
+        </div>
+        <div class="cart-summary-row cart-summary-total">
+          <span>Total</span>
+          <span id="cartTotal">&#8377;0</span>
+        </div>
+      </div>
+
+      <div class="cart-footer-actions">
+        <button type="button" class="btn-gold btn-full" id="demoCheckoutBtn">
+          Preview Reservation
+        </button>
+        <button type="button" class="btn-clear-cart" id="clearCartBtn">
+          Clear Bag
+        </button>
+      </div>
+      <p class="cart-demo-note" id="cartDemoNote" aria-live="polite">
+        Showcase preview only &mdash; no real payment or delivery is processed.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
